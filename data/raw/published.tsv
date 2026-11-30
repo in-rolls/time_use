@@ -5,12 +5,16 @@ in98	5.13	Eating	Eating and drinking	population	h/week	9.20	9.67
 in98	5.13	Socializing	Talking and gossiping	population	h/week	7.02	7.62
 in98	5.13	Television	Watching TV	population	h/week	5.41	5.37
 in98	5.12	Cooking	Cooking	population	h/week	14.93	0.52
+in19	National per-person summary	Employment	Employment and related activities	population	min/day	61	263
+in19	National per-person summary	Unpaid caregiving	Unpaid caregiving services for household members	population	min/day	37	11
 in19	Statement 41	Sleep	Sleep and related activities	population	min/day	556	548
 in19	Statement 41	Hygiene or grooming	Personal hygiene and care	population	min/day	68	74
 in19	Statement 41	Eating	Eating and drinking	population	min/day	95	102
 in19	National per-person summary	Socializing incl. community and religion	Socializing and communication, community participation and religious practice	population	min/day	127	134
 in19	National per-person summary	Leisure	Culture, leisure, mass media and sports	population	min/day	141	146
 in19	National per-person summary	Domestic work	Unpaid domestic services for household members	population	min/day	243	25
+in24	Highlights p. ii	Employment	Employment and related activities	population	min/day	71	287
+in24	Highlights p. ii	Unpaid caregiving	Unpaid caregiving services for household members	population	min/day	47	13
 in24	Statement 40	Sleep	Sleep and related activities	population	min/day	550	542
 in24	Statement 40	Hygiene or grooming	Personal hygiene and care	population	min/day	65	69
 in24	Statement 40	Eating	Eating and drinking	population	min/day	87	94

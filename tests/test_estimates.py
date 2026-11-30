@@ -1,7 +1,7 @@
 import unittest
 from decimal import Decimal
 
-from analyze import daily_minutes, estimates
+from published import daily_minutes, estimates
 
 
 class PublishedExamples(unittest.TestCase):
@@ -15,6 +15,8 @@ class PublishedExamples(unittest.TestCase):
         expected = [
             ("in98", "Sleep", "-7.2", "population"),
             ("in24", "Domestic work", "212", "population"),
+            ("in24", "Employment", "-216", "population"),
+            ("in24", "Unpaid caregiving", "34", "population"),
             ("bd21", "Religious practice", "24.9", "population"),
             ("pk07", "Socializing", "8", "participants"),
             ("us24", "Sleep", "9", "population"),

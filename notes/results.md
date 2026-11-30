@@ -35,10 +35,12 @@ National, ages 6+. [Published estimates](https://www.mospi.gov.in/sites/default/
 |---|---|---|---:|---:|---:|
 | Unpaid domestic services for household members | National per-person summary | population | 243.0 | 25.0 | +218.0 |
 | Eating and drinking | Statement 41 | population | 95.0 | 102.0 | -7.0 |
+| Employment and related activities | National per-person summary | population | 61.0 | 263.0 | -202.0 |
 | Personal hygiene and care | Statement 41 | population | 68.0 | 74.0 | -6.0 |
 | Culture, leisure, mass media and sports | National per-person summary | population | 141.0 | 146.0 | -5.0 |
 | Sleep and related activities | Statement 41 | population | 556.0 | 548.0 | +8.0 |
 | Socializing and communication, community participation and religious practice | National per-person summary | population | 127.0 | 134.0 | -7.0 |
+| Unpaid caregiving services for household members | National per-person summary | population | 37.0 | 11.0 | +26.0 |
 
 ## India, 2024
 
@@ -48,10 +50,12 @@ National, ages 6+. [Published estimates](https://mospi.gov.in/sites/default/file
 |---|---|---|---:|---:|---:|
 | Unpaid domestic services for household members | Highlights p. ii | population | 236.0 | 24.0 | +212.0 |
 | Eating and drinking | Statement 40 | population | 87.0 | 94.0 | -7.0 |
+| Employment and related activities | Highlights p. ii | population | 71.0 | 287.0 | -216.0 |
 | Personal hygiene and care | Statement 40 | population | 65.0 | 69.0 | -4.0 |
 | Culture, leisure, mass media and sports | Highlights p. ii | population | 148.0 | 169.0 | -21.0 |
 | Sleep and related activities | Statement 40 | population | 550.0 | 542.0 | +8.0 |
 | Socializing and communication, community participation and religious practice | Highlights p. ii | population | 126.0 | 124.0 | +2.0 |
+| Unpaid caregiving services for household members | Highlights p. ii | population | 47.0 | 13.0 | +34.0 |
 
 ## Bangladesh, 2021
 

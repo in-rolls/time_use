@@ -6,17 +6,13 @@
 
 import argparse
 import csv
-import hashlib
 import io
 from itertools import accumulate, groupby
 from math import sqrt
-from pathlib import Path
 
 import duckdb
+from paths import DAYS, TABS
 
-ROOT = Path(__file__).resolve().parent
-SOURCE = ROOT / "data/local/india_2024.parquet"
-SHA256 = "5c706a335ccf3052c7496b2f0734b396374b61e4d122ab595a2653420e63b194"
 ACTIVITIES = (
     "sleep, night_sleep, naps, domestic, conversation, social_community, "
     "hygiene, eating"
@@ -47,41 +43,6 @@ def histogram_summary(points):
     ]
 
 
-def check_data(db):
-    raw = db.execute("SELECT count(*) FROM diaries").fetchone()[0]
-    counts = db.execute(
-        """SELECT count(*), count(DISTINCT person),
-                  count(*) FILTER (WHERE abs(all_minutes - 1440) > 0.00001
-                                   OR weight <= 0)
-           FROM days"""
-    ).fetchone()
-    if raw != 10211478 or counts != (450457, 450457, 0):
-        raise ValueError(f"Unexpected input or incomplete diaries: {raw}, {counts}")
-    with (ROOT / "data/published.tsv").open() as f:
-        benchmarks = {
-            r["activity"]: r
-            for r in csv.DictReader(f, delimiter="\t")
-            if r["source"] == "in24"
-        }
-    activities = {
-        "sleep": "Sleep",
-        "domestic": "Domestic work",
-        "hygiene": "Hygiene or grooming",
-        "eating": "Eating",
-        "social_community": "Socializing incl. community and religion",
-    }
-    for column, activity in activities.items():
-        rows = db.execute(
-            f"""SELECT gender, weighted_avg({column}, weight)
-                FROM days WHERE gender IN ('male','female') GROUP BY gender"""
-        ).fetchall()
-        for gender, mean in rows:
-            if round(mean) != int(benchmarks[activity][gender]):
-                raise ValueError(
-                    f"Official benchmark mismatch: {gender} {activity} {mean}"
-                )
-
-
 def csv_text(header, rows):
     buf = io.StringIO()
     writer = csv.writer(buf, lineterminator="\n")
@@ -90,17 +51,7 @@ def csv_text(header, rows):
     return buf.getvalue()
 
 
-def analyze():
-    if hashlib.sha256(SOURCE.read_bytes()).hexdigest() != SHA256:
-        raise ValueError("Input differs from the documented release")
-    db = duckdb.connect(config={"threads": 4})
-    db.read_parquet(str(SOURCE)).create_view("diaries")
-    db.read_csv(
-        str(ROOT / "data/india_2024_activity_codes.csv"), all_varchar=True
-    ).create_view("labels")
-    db.execute((ROOT / "diary_days.sql").read_text())
-    check_data(db)
-
+def analyze(db):
     dist = []
     hist = []
     groups = {
@@ -156,7 +107,11 @@ def analyze():
                   100*weighted_avg((gap<=-60)::INT,w)
            FROM pairs"""
     ).fetchone()
+    coverage = db.execute(
+        "SELECT gender, count(*) FROM days GROUP BY gender ORDER BY gender"
+    ).fetchall()
     return {
+        "diary_counts_2024.csv": csv_text(["sex", "diaries"], coverage),
         "distributions_2024.csv": csv_text(
             [
                 "sample",
@@ -197,8 +152,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     for_check = parser.parse_args().check
-    for filename, output in analyze().items():
-        path = ROOT / filename
+    with duckdb.connect(str(DAYS), read_only=True) as db:
+        outputs = analyze(db)
+    for filename, output in outputs.items():
+        path = TABS / filename
         if for_check:
             if path.read_text() != output:
                 raise SystemExit(f"Regenerate {filename}")

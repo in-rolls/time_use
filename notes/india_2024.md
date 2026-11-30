@@ -2,7 +2,7 @@
 
 The sleep and conversation averages are close because women and men report broadly similar distributions for those activities. Unpaid domestic work looks quite different. Nearly three quarters of men and boys recorded none that day. The median for women and girls was four hours.
 
-![Survey-weighted distributions for sleep, conversation, and unpaid domestic work](distributions_2024.png)
+![Survey-weighted distributions for sleep, conversation, and unpaid domestic work](../figs/distributions_2024.png)
 
 Each curve shows the share of people who recorded the duration on the horizontal axis or less. At zero hours, the height of the curve gives the share who recorded none of the activity. Horizontal scales differ across panels.
 
@@ -14,7 +14,7 @@ Each curve shows the share of people who recorded the duration on the horizontal
 | Talking, conversing, chatting | 86 / 84 | 70 / 60 | 0–190 | 0–185 |
 | Unpaid domestic work | 236 / 24 | 240 / 0 | 0–455 | 0–90 |
 
-All figures are survey-weighted daily minutes for people aged six and older. The total sleep category also includes sleeplessness and other sleep-related activities. Averages use the full population, including people who spent zero minutes on an activity. With a diary recorded in half-hour slots, many people have the same total, including at the reported percentiles. [All distributions and percentiles](distributions_2024.csv) · [Weighted frequency of each duration](histogram_2024.csv)
+All figures are survey-weighted daily minutes for people aged six and older. The total sleep category also includes sleeplessness and other sleep-related activities. Averages use the full population, including people who spent zero minutes on an activity. With a diary recorded in half-hour slots, many people have the same total, including at the reported percentiles. [All distributions and percentiles](../tabs/distributions_2024.csv) · [Weighted frequency of each duration](../tabs/histogram_2024.csv)
 
 **Sleep.** The female average for night sleep was 15 minutes lower, and for naps it was 23 minutes higher. Among people aged 15–59 the corresponding differences were 20 minutes less night sleep and 29 minutes more napping. The diaries distinguish these activities, but a single diary cannot tell us a person's usual sleep quality. In a separate study of low-income adults in Chennai, participants reported 7.2 hours of sleep at baseline. Wrist monitors estimated 5.5 hours. That study illustrates how the method matters. It does not give a national correction factor. [Bessone et al., Figure II](https://pmc.ncbi.nlm.nih.gov/articles/PMC8242594/)
 
@@ -24,7 +24,7 @@ All figures are survey-weighted daily minutes for people aged six and older. The
 
 ## How much do two partners differ?
 
-Among 101,080 households with a matched adult, currently married female–male head and spouse, the woman averaged 2.8 minutes more total sleep. Taking the absolute difference within each pair gives an average of 67.7 minutes. In 29.6% of pairs she recorded at least an hour more sleep, and in 27.3% he did. Exactly 15.2% recorded the same total. This comparison uses one diary day for each partner. It cannot establish a lasting advantage for either partner. [Weighted pair estimates](couples_2024.csv)
+Among 101,080 households with a matched adult, currently married female–male head and spouse, the woman averaged 2.8 minutes more total sleep. Taking the absolute difference within each pair gives an average of 67.7 minutes. In 29.6% of pairs she recorded at least an hour more sleep, and in 27.3% he did. Exactly 15.2% recorded the same total. This comparison uses one diary day for each partner. It cannot establish a lasting advantage for either partner. [Weighted pair estimates](../tabs/couples_2024.csv)
 
 ## What the survey measures
 
@@ -36,14 +36,6 @@ Some diaries were reported by another household member. Among self-reports the f
 
 The NSO lists 10,211,478 records in its person file. The input used here is Vonter's public Parquet conversion of those records. The 50 MB file stays local. The analysis found 450,457 people aged six or older with recorded activity times, including 223,885 female, 226,523 male, and 49 transgender diarists. All 450,457 reconstructed days total 1,440 minutes. The national report counts 454,192 people aged six or older, including 3,735 additional people without timed entries. An absent diary contributes no observations. An absent activity in a complete diary contributes zero minutes. The distribution tables compare the two sex categories used in the published benchmarks. [Official microdata catalog](https://microdata.gov.in/NADA/index.php/catalog/236) · [Pinned conversion and source code](https://github.com/Vonter/india-timeuse-survey/tree/350335dd78e6f8f82694b600fca932615cde994f) · [National report](https://mospi.gov.in/sites/default/files/publication_reports/TUS_Report_2024_28.03.2025F.pdf)
 
-From the repository root, run:
+Run `make analysis` from the repository root to rebuild the published and diary estimates and regenerate the exhibits. The [data guide](../data/README.md) identifies the input and each stage.
 
-```sh
-mkdir -p data/local
-curl -fL https://raw.githubusercontent.com/Vonter/india-timeuse-survey/350335dd78e6f8f82694b600fca932615cde994f/data/timeuse.parquet -o data/local/india_2024.parquet
-uv run diary_distributions.py
-uv run diary_distributions.py --check
-uv run plot_diaries.py
-```
-
-The script checks the file hash and uses the survey's sampling-unit, household, and person numbers to identify each diary. It applies the released person multiplier once per person and compares five female and five male means against the published national figures, allowing for rounding. The [code crosswalk](data/india_2024_activity_codes.csv) maps the Parquet activity labels back to the survey codes used here. [Daily totals](diary_days.sql) feed the [weighted distributions and pair comparisons](diary_distributions.py). Percentiles are the first duration at which cumulative survey weight reaches the stated percentage. Pair comparisons use one household weight and require matching diary weekdays. The aggregate files contain no individual identifiers.
+The script checks the file hash and uses the survey's sampling-unit, household, and person numbers to identify each diary. It applies the released person multiplier once per person and compares five female and five male means against the published national figures, allowing for rounding. The [code crosswalk](../data/raw/india_2024_activity_codes.csv) maps the Parquet activity labels back to the survey codes used here. [Daily totals](../scripts/diary_days.sql) feed the [weighted distributions and pair comparisons](../scripts/03_estimate_diaries.py). Percentiles are the first duration at which cumulative survey weight reaches the stated percentage. Pair comparisons use one household weight and require matching diary weekdays. The aggregate files contain no individual identifiers.

@@ -6,18 +6,16 @@
 
 import csv
 from itertools import accumulate
-from pathlib import Path
 
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
-
-ROOT = Path(__file__).resolve().parent
+from paths import FIGS, TABS  # noqa: E402
 
 
 def plot():
-    with (ROOT / "histogram_2024.csv").open() as src:
+    with (TABS / "histogram_2024.csv").open() as src:
         rows = list(csv.DictReader(src))
     fig, axes = plt.subplots(1, 3, figsize=(11, 4.1), sharey=True)
     panels = [
@@ -53,7 +51,8 @@ def plot():
     )
     fig.suptitle("Daily time use in India, 2024 · ages 6 and older", fontsize=15)
     fig.tight_layout(rect=(0, 0.10, 1, 0.94))
-    fig.savefig(ROOT / "distributions_2024.png", dpi=160)
+    fig.savefig(FIGS / "distributions_2024.png", dpi=160)
+    fig.savefig(FIGS / "distributions_2024.pdf", metadata={"CreationDate": None})
     plt.close(fig)
 
 

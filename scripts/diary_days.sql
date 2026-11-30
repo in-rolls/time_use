@@ -1,6 +1,6 @@
 -- One time-use diary covers 4 a.m. to 4 a.m. Each interval may have up to
 -- three activity records. Split the interval equally across its records.
-CREATE TEMP TABLE days AS
+CREATE TABLE days AS
 WITH episodes AS (
     SELECT (fsu_serial_no, sample_household_no, person_serial_no) AS person,
            age, gender, relation_to_head, marital_status, day_of_week, mult AS weight,

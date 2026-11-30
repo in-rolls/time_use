@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+
+\RequirePackage{fontspec}
+
+\usepackage{xcolor}
+
+% Apple's text gray (from the cls)
+\definecolor{fgcolor}{HTML}{333333}
+\color{fgcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{unicode-math}
+
+% TeX Gyre Pagella, a Palatino, with its matching math font. Loaded by filename
+% because XeTeX resolves filenames through kpathsea and font names through
+% fontconfig, and a TinyTeX install registers neither its serif nor its math
+% faces with the latter. Loading by filename also means fontspec cannot guess
+% the companion weights, so each is named.
+\setmainfont{texgyrepagella-regular.otf}[
+  BoldFont       = texgyrepagella-bold.otf,
+  ItalicFont     = texgyrepagella-italic.otf,
+  BoldItalicFont = texgyrepagella-bolditalic.otf,
+]
+\setsansfont{texgyreheros-regular.otf}[
+  BoldFont   = texgyreheros-bold.otf,
+  ItalicFont = texgyreheros-italic.otf,
+  Scale      = MatchLowercase,
+]
+\setmonofont{texgyrecursor-regular.otf}[
+  BoldFont = texgyrecursor-bold.otf,
+  Scale    = MatchLowercase,
+]
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{booktabs}
+\usepackage{microtype}
+% Long inline math and code paths otherwise overrun the margin.
+\setlength{\emergencystretch}{2em}
+\usepackage[authoryear,round]{natbib} % for \citet / \citep
+\usepackage{graphicx}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\setlength{\parindent}{1em}
+\setcounter{secnumdepth}{0}
+\input{../tabs/macros}
+\newcommand{\tabnote}[1]{\par\smallskip{\footnotesize\raggedright #1\par}}
+\makeatletter
+\let\tablebody\@@input
+\makeatother
+\begin{document}
+\begin{center}
+{\LARGE How women and men spend their days in India\par}
+\end{center}
+
+A woman who spends the morning cooking for her family earns no wage for those hours. A time diary records them. Using India's first time-use survey, \citet{hirway} showed how conventional employment statistics understate women's work. The national surveys have since put a number on the division of labor. In 2024, women and girls averaged \DomesticGap{} more minutes of unpaid domestic work per day than men and boys. Men and boys averaged \EmploymentGap{} more minutes in employment and related activities. Those differences nearly offset in a 24-hour day. Unpaid care for household members added another \CareGap{} minutes to the female side of the ledger.
+
+What did the rest of the day look like? \href{https://www.dataforindia.com/time-use/}{Nileena Suresh's account of the 2024 survey} points out how close the averages are for several everyday activities. We trace that resemblance back to the six states surveyed in 1998–99 and compare it with four other countries. Then we open the Indian diaries. Even the middle and tails of the two sleep distributions look alike. Yet the two partners in \Pairs{} married couples differed by \PairAbsolute{} minutes of sleep on average. Similarity across a population and similarity within a home are different claims about daily life.
+
+\section{What has changed since the first survey?}
+\begin{table}[h!]
+\centering\small
+\caption{Daily minutes in India, female / male averages}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+& Six states & All India & All India\\
+Activity & 1998–99 & 2019 & 2024\\ \midrule
+\tablebody ../tabs/india.tex
+\bottomrule
+\end{tabular}
+\tabnote{Everyone aged six or older, including people who recorded zero minutes. Dashes mark activities without a corresponding estimate in the selected tables. The pilot measured weekly hours, converted here to daily minutes. Sleep in the national rounds includes naps and other sleep-related activities. \href{https://github.com/in-rolls/time_use/blob/main/notes/results.md}{Source tables and original activity labels}.}
+\end{table}
+
+The pilot covered Gujarat, Haryana, Madhya Pradesh, Meghalaya, Odisha and Tamil Nadu. The two groups spent about an hour each talking and virtually the same time watching television. Cooking occupied more than two hours of the average female day and only a few minutes of the average male day. The national surveys began in 2019. Reading straight across the three columns combines a change in time with a change in geography.
+
+\newpage
+\section{Where is there evidence of progress?}
+\citet{li} holds geography and age more nearly constant. Comparing adults aged 25–59 in the same six states in 1998–99 and 2019, he finds that men's lead in leisure fell from 51 to 26 minutes per day. His definition includes sleep and personal care. Women gained about 70 minutes, roughly 40 of which went to television. Rural women also spent less time in paid work. A narrower leisure gap can accompany fewer opportunities to earn.
+
+Time and freedom of movement answer distinct questions. In the 2019 Indian survey, \citet{andrew} find that married women aged 18–64 averaged 4.3 hours of leisure and married men 4.6. On the diary day, 45 percent of those women stayed home the entire day, compared with 4 percent of the men. A diary's location field changes what we can learn from the same hour of leisure.
+
+\section{How unusual are India's gaps?}
+\begin{table}[h!]
+\centering\small
+\caption{Female minus male daily minutes in seven surveys}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Survey & Ages & Sleep & Hygiene & Eating & Socializing & Broad social\\ \midrule
+\tablebody ../tabs/countries.tex
+\bottomrule
+\end{tabular}
+\tabnote{A positive value means the female average was higher. Pakistan averages only over participants in each activity. Other rows include everyone in the indicated age range. UK hygiene includes unspecified personal care. Broad social includes community participation and religion. Dashes indicate unavailable matches. The UK diaries were collected in 2014–15 and appear in Eurostat's 2010 survey wave. \href{https://github.com/in-rolls/time_use/blob/main/data/raw/sources.tsv}{Statistical agencies and survey reports}.}
+\end{table}
+
+Every sleep gap is about ten minutes or less, and the sign varies. Socializing is more sensitive to the activity definition. In Bangladesh women spent less time socializing and communicating but more time on religious practices. The broader total obscures those opposing differences. The surveys also cover different ages and years. The entries give the scale of the differences a reader can expect in these particular surveys.
+
+\section{Who enters the diary comparison?}
+The \href{https://microdata.gov.in/NADA/index.php/catalog/236}{official catalog} documents the original records. We read a \href{https://github.com/Vonter/india-timeuse-survey/tree/350335dd78e6f8f82694b600fca932615cde994f}{versioned conversion} of the 2024 person file, sum the allocated minutes within each person and apply the survey multiplier once per diary. This yields \Diaries{} complete days, including \FemaleDiaries{} female and \MaleDiaries{} male diaries in the two comparison groups. A missing activity in a complete diary contributes zero. A person without a timed diary stays out of the denominator. The reconstructed means for sleep, hygiene, eating, social and community activities, and domestic work round to all ten published female and male values. Subtracting before rounding gives a national sleep gap of \SleepGap{} minutes. \href{https://github.com/in-rolls/time_use/blob/main/notes/india_2024.md}{Data and construction details}.
+
+\newpage
+\section{What do the individual diaries show?}
+\begin{figure}[h!]
+\centering\includegraphics[width=\linewidth]{../figs/distributions_2024.pdf}
+\caption{The height of each curve gives the survey-weighted percentage reporting that duration or less. The point at zero measures how many recorded none of the activity. Each panel uses its own horizontal scale.}
+\end{figure}
+\begin{table}[h!]
+\centering\small
+\caption{Distribution of time on the diary day, India 2024}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+ & & \multicolumn{4}{c}{Minutes per day} & Zero & \\
+\cmidrule(lr){3-6}
+Activity & Sex & Mean & 10th & Median & 90th & (\%) & Skewness\\ \midrule
+\tablebody ../tabs/diaries.tex
+\bottomrule
+\end{tabular}
+\tabnote{Ages six and older, including zeros. The 10th percentile is the first duration at which the cumulative survey weight reaches 10 percent. Positive skewness indicates a longer upper tail. Percentiles describe variation across people on the diary day. The estimates are descriptive and have no sampling intervals here.}
+\end{table}
+
+For total sleep, the two groups have the same median and the same endpoints for the middle 80 percent. Timing differs. Women and girls averaged \NightGap{} fewer minutes of night sleep and \NapGap{} more minutes of naps. At ages 15–59 the respective differences were \AdultNightGap{} and \AdultNapGap{} minutes. The broader sleep category also includes sleeplessness. About a sixth of each group recorded no conversation as a separate activity. For domestic work, most men and boys recorded zero. The minority who did household chores pulls the male average above its median.
+
+\newpage
+\section{What does a small average conceal within households?}
+Pairing the household head with the head's spouse lets us compare two people in the same household on the same diary weekday. We retain adult, currently married female–male pairs with complete diaries and equal survey weights. Each of the \Pairs{} pairs enters once with that weight.
+
+Subtract the man's reported sleep from the woman's for every pair, then average. The answer is \PairSigned{} minutes. Now take the size of each difference before averaging. The answer rises to \PairAbsolute{} minutes. She recorded at least an hour more in \PairFemale{} percent of pairs. He recorded at least an hour more in \PairMale{} percent. Exactly \PairEqual{} percent reported equal sleep. These data follow each couple for one day. Establishing who regularly sleeps less would require repeat observations.
+
+\section{What counts as a minute?}
+The Indian survey asks about the preceding day from 4 a.m. to 4 a.m. A half-hour slot can contain up to three activities of at least ten minutes apiece. We follow the survey's equal-division rule. In one diary, resting and watching television occupy the same hour. Each activity receives 30 minutes. Brief conversations or conversations during other tasks can therefore go unrecorded. About half of the positive sleep totals fall on whole hours, as one might expect from the recording grid.
+
+A household member can report for another person. Among people reporting their own day the female sleep average exceeds the male average by about \SelfGap{} minutes. For proxy reports the difference is \ProxyGap{} minutes. Age and circumstances also differ between these groups. Separating reporting error from those differences would require some people to have both kinds of report. Measurement also changes with the instrument. Among low-income adults in Chennai, baseline self-reports averaged 7.2 hours of sleep, while wrist monitors estimated 5.5 hours \citep{bessone}. Applying that discrepancy to the national sample would require evidence from the national population.
+
+Small gaps in daily sleep, meals and conversation have coexisted with a large division of household labor for as far back as the six-state evidence reaches. To ask whether daily life grew more equitable, we also need to know who could leave home, who could earn an income and who could count on uninterrupted rest.
+
+\bibliographystyle{working-paper-apsr}
+\bibliography{references}
+\end{document}

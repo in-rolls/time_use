@@ -3,3 +3,12 @@ __pycache__/
 .ruff_cache/
 
 data/local/
+data/derived/
+ms/*.aux
+ms/*.bbl
+ms/*.blg
+ms/*.fls
+ms/*.fdb_latexmk
+ms/*.log
+ms/*.out
+ms/*.xdv
