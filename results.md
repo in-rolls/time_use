@@ -2,15 +2,15 @@
 
 The gap is the female mean minus the male mean in daily minutes. The calculation uses the source values before rounding.
 
-| Survey | Ages | Denominator | Sleep | Hygiene or grooming | Eating | Socializing | Socializing incl. community and religion |
+| Survey | Ages | Average over | Sleep | Hygiene or grooming | Eating | Socializing | Socializing incl. community and religion |
 |---|---|---|---:|---:|---:|---:|---:|
-| India 1998–99 | 6+ | population | -7.2 | -6.1 | -4.0 | -5.1 | — |
-| India 2019 | 6+ | population | +8.0 | -6.0 | -7.0 | — | -7.0 |
-| India 2024 | 6+ | population | +8.0 | -4.0 | -7.0 | — | +2.0 |
-| Bangladesh 2021 | 15+ | population | -10.3 | -5.5 | -3.7 | -18.4 | -6.0 |
-| Pakistan 2007 | 10+ | participants | +9.0 | +1.0 | -1.0 | +8.0 | — |
-| United States 2024 | 15+ | population | +9.0 | +15.6 | -3.0 | +3.0 | — |
-| United Kingdom 2014–15 | 20–74 | population | +8.0 | +13.0 | -2.0 | +11.0 | — |
+| India 1998–99 | 6+ | Everyone | -7.2 | -6.1 | -4.0 | -5.1 | — |
+| India 2019 | 6+ | Everyone | +8.0 | -6.0 | -7.0 | — | -7.0 |
+| India 2024 | 6+ | Everyone | +8.0 | -4.0 | -7.0 | — | +2.0 |
+| Bangladesh 2021 | 15+ | Everyone | -10.3 | -5.5 | -3.7 | -18.4 | -6.0 |
+| Pakistan 2007 | 10+ | Participants | +9.0 | +1.0 | -1.0 | +8.0 | — |
+| United States 2024 | 15+ | Everyone | +9.0 | +15.6 | -3.0 | +3.0 | — |
+| United Kingdom 2014–15 | 20–74 | Everyone | +8.0 | +13.0 | -2.0 | +11.0 | — |
 
 India's first round covered six states. UK personal care includes unspecified personal care. Pakistan's detailed means cover only people who recorded the activity. Dashes indicate an unavailable comparison in the extracted tables. See each survey's labels below.
 

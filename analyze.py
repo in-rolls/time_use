@@ -98,26 +98,25 @@ def outputs():
         "Socializing",
         "Socializing incl. community and religion",
     )
-    lines.extend(
-        [
-            "| Survey | Ages | Denominator | Sleep | Hygiene or grooming | Eating "
-            "| Socializing | Socializing incl. community and religion |",
-            "|---|---|---|---:|---:|---:|---:|---:|",
-        ]
-    )
+    comparison = [
+        "| Survey | Ages | Average over | Sleep | Hygiene or grooming | Eating "
+        "| Socializing | Socializing incl. community and religion |",
+        "|---|---|---|---:|---:|---:|---:|---:|",
+    ]
     for _, group in groupby(rows, key=lambda r: r["source"]):
         by_activity = {r["activity"]: r for r in group}
         sleep = by_activity["Sleep"]
         cells = [
             f"{sleep['country']} {sleep['period']}",
             sleep["age"],
-            sleep["denominator"],
+            "Participants" if sleep["denominator"] == "participants" else "Everyone",
             *(
                 f"{by_activity[a]['gap_min']:+.1f}" if a in by_activity else "—"
                 for a in activities
             ),
         ]
-        lines.append("| " + " | ".join(cells) + " |")
+        comparison.append("| " + " | ".join(cells) + " |")
+    lines.extend(comparison)
     lines.extend(
         [
             "",
@@ -153,7 +152,16 @@ def outputs():
                 f"| {row['gap_min']:+.1f} |"
             )
         lines.append("")
-    return {"estimates.csv": buf.getvalue(), "results.md": "\n".join(lines)}
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    begin = "<!-- BEGIN survey comparison -->"
+    end = "<!-- END survey comparison -->"
+    before, existing = readme.split(begin)
+    _, after = existing.split(end)
+    return {
+        "estimates.csv": buf.getvalue(),
+        "results.md": "\n".join(lines),
+        "README.md": before + "\n".join([begin, "", *comparison, "", end]) + after,
+    }
 
 
 if __name__ == "__main__":

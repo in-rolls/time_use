@@ -1,31 +1,37 @@
-# Gender gaps in daily time use
+# How women and men spend their days in India
 
-How different are women's and men's days in India, and how large are the same differences elsewhere? The [comparison table](results.md) gives female minus male minutes per day for India, Bangladesh, Pakistan, the UK, and the US. Below it are the two means, the activity label used in each survey, and the published table behind every estimate.
+In 1998–99, women and girls in six Indian states averaged 60 minutes a day in conversation. Men and boys averaged 65. Both groups watched about 46 minutes of television. In the same diaries, women and girls averaged 128 minutes a day cooking, compared with about 4½ minutes for men and boys. [Indian time-use survey, Tables 5.12 and 5.13](https://mospi.gov.in/sites/default/files/publication_reports/Report%20of%20the%20Time%20Use%20Survey-Final.pdf)
 
-The 1998–99 Indian diaries found about seven minutes' difference in sleep and five in conversation across six states. The very same diaries put the cooking gap at two hours. In 2024 the national female sleep average was eight minutes higher than the male average in India and nine minutes higher in the US. These are comparisons of group averages. They describe reported duration and do not measure control over time, sleep quality, or equality within couples. [Indian pilot, Tables 5.12–5.13](https://mospi.gov.in/sites/default/files/publication_reports/Report%20of%20the%20Time%20Use%20Survey-Final.pdf) · [India, Statement 40](https://mospi.gov.in/sites/default/files/publication_reports/TUS_Report_2024_28.03.2025F.pdf) · [US, Table A-1](https://www.bls.gov/tus/tables/a1-2024.pdf)
+A generation later, the national surveys recorded much the same pattern for sleep and meals. In both 2019 and 2024, the female average was eight minutes higher for sleep and seven minutes lower for eating. In 2024, women and girls averaged three hours and 32 minutes more unpaid domestic work per day than men and boys. [Indian survey tables](results.md#india-2024) · [Data For India's illustrated account](https://www.dataforindia.com/time-use/)
 
-## Reproduce the comparison
+## How does India compare?
 
-Run from the repository root with Python 3.9 or later. The calculation uses only the standard library and runs offline.
+The gap in sleep was about ten minutes or less in every survey below. It ran in both directions. In Bangladesh, women averaged about ten minutes less sleep than men. In the UK and US, they averaged eight and nine minutes more.
 
-```sh
-make build
-make check
-```
+**Daily minutes, female average minus male average.** A positive number means women or girls reported more time. A dash marks an activity for which the selected tables give no matching estimate.
 
-The build writes the [human-readable tables](results.md) and [estimates in CSV format](estimates.csv). The check regenerates both in memory and compares them with the saved files. It also tests known values for the unit conversion, sign, UK category sum, and Pakistan denominator. Run `make ci-docker` for the same checks in a standard Python image.
+<!-- BEGIN survey comparison -->
 
-## Inputs and calculation
+| Survey | Ages | Average over | Sleep | Hygiene or grooming | Eating | Socializing | Socializing incl. community and religion |
+|---|---|---|---:|---:|---:|---:|---:|
+| India 1998–99 | 6+ | Everyone | -7.2 | -6.1 | -4.0 | -5.1 | — |
+| India 2019 | 6+ | Everyone | +8.0 | -6.0 | -7.0 | — | -7.0 |
+| India 2024 | 6+ | Everyone | +8.0 | -4.0 | -7.0 | — | +2.0 |
+| Bangladesh 2021 | 15+ | Everyone | -10.3 | -5.5 | -3.7 | -18.4 | -6.0 |
+| Pakistan 2007 | 10+ | Participants | +9.0 | +1.0 | -1.0 | +8.0 | — |
+| United States 2024 | 15+ | Everyone | +9.0 | +15.6 | -3.0 | +3.0 | — |
+| United Kingdom 2014–15 | 20–74 | Everyone | +8.0 | +13.0 | -2.0 | +11.0 | — |
 
-- [Published values](data/published.tsv) contains one row per survey and selected activity, with the female and male estimates as printed. The activity name groups related measures for display. The source label and table or activity code identify the actual measure. Rows for broader groups and their components overlap.
-- [Sources](data/sources.tsv) records the country, survey dates, geography, age range, and original publication or API URL. Each published row links to one source ID. Absent activity rows mean that this extract has no estimate for that comparison.
-- The calculation multiplies decimal hours per day by 60, converts weekly hours by multiplying by 60 and dividing by 7, and parses UK clock times as hours and minutes. It subtracts male from female minutes before display rounding. Extra decimals in the generated output reflect arithmetic on published estimates. The tables supply descriptive comparisons without survey standard errors.
-- UK social life sums the two published activity codes for visits and gatherings and for other social life (AC51A and AC51B). The sources file links directly to the Eurostat query. Its wave label is 2010, while the UK diaries were collected in 2014–15. [UK Data Service, study 8128](https://datacatalogue.ukdataservice.ac.uk/studies/study/8128)
+<!-- END survey comparison -->
 
-## Reading differences across surveys
+The first Indian survey covered six states. The later two were nationwide. Pakistan's figures average over people who did each activity that day. The other rows include everyone in the stated age range. The UK's hygiene figure includes unspecified personal care. [Female and male averages, original activity labels, and sources](results.md)
 
-The early Indian survey covered Gujarat, Haryana, Madhya Pradesh, Meghalaya, Odisha and Tamil Nadu. The later Indian surveys cover the country. Ages differ across surveys, and the Bangladesh interviews took place in early 2021 during the pandemic. The US estimate uses 2024 to match India's national round. No age standardization has been applied. [Indian pilot catalog](https://microdata.gov.in/NADA/index.php/catalog/140) · [Bangladesh Bureau of Statistics](https://file-khulna.portal.gov.bd/uploads/3eaa290c-fbed-454c-8f7d-3512306d5e45/65a/39f/96a/65a39f96a5c92407452333.pdf)
+The two socializing columns answer different questions. In Bangladesh, women spent 18 minutes less than men socializing and communicating, and 25 minutes more in religious practice. Adding community and religious activities brought the totals to about two hours for each sex. India's 1998–99 figure covers conversation, while its national surveys report the broader category here. [Bangladesh survey, Annex Table 03](https://file-khulna.portal.gov.bd/uploads/3eaa290c-fbed-454c-8f7d-3512306d5e45/65a/39f/96a/65a39f96a5c92407452333.pdf)
 
-The modern Indian and Bangladesh socializing totals include religious and community activities. In Bangladesh the aggregate averages are about two hours for each sex, although men report 18 minutes more socializing and communication and women report 25 minutes more religious practice. US socializing is narrower. UK other personal care includes unspecified care. The Pakistan report's detailed activity means include only the people who recorded the activity. Its broader social and cultural total uses everyone. [Bangladesh, Annex 03](https://file-khulna.portal.gov.bd/uploads/3eaa290c-fbed-454c-8f7d-3512306d5e45/65a/39f/96a/65a39f96a5c92407452333.pdf) · [Pakistan, Tables 4.5, 4.21 and 4.22](https://unstats.un.org/unsd/demographic/sconcerns/tuse/Country/pakistan/pakistan2007.pdf)
+## Has the leisure gap narrowed?
 
-For a historical comparison holding geography fixed, Nicholas Li compared adults aged 25–59 in the same six Indian states in 1998–99 and 2019. The male advantage in his broad measure of leisure, including sleep and personal care, fell from 51 to 26 minutes a day. [World Development](https://doi.org/10.1016/j.worlddev.2022.106107)
+Nicholas Li compared adults aged 25–59 in the **same six states** in 1998–99 and 2019. Men's lead in leisure, defined broadly enough to include sleep and personal care, fell from 51 to 26 minutes a day. Women gained about 70 minutes, of which roughly 40 went to watching television. Rural women also spent less time in paid work. [Li's study](https://doi.org/10.1016/j.worlddev.2022.106107) · [Author's account](https://ceda.ashoka.edu.in/shifts-in-womens-and-mens-work-in-india-over-two-decades-evidence-from-time-use-surveys-1998-2019/)
+
+## Data and reproduction
+
+[Download the daily estimates](estimates.csv) or check them against the [values as published](data/published.tsv) and [original surveys](data/sources.tsv). To rebuild the tables offline, run `make build` and `make check` with Python 3.9 or later. The calculation converts the published averages to minutes per day and subtracts before rounding. UK socializing adds visits and gatherings to other social life. The country's 2014–15 diaries appear in Eurostat's 2010 survey wave. [UK survey documentation](https://datacatalogue.ukdataservice.ac.uk/studies/study/8128)
