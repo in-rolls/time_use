@@ -4,6 +4,8 @@ In 1998–99, women and girls in six Indian states averaged 60 minutes a day in 
 
 A generation later, the national surveys recorded much the same pattern for sleep and meals. In both 2019 and 2024, the female average was eight minutes higher for sleep and seven minutes lower for eating. In 2024, women and girls averaged three hours and 32 minutes more unpaid domestic work per day than men and boys. [Indian survey tables](results.md#india-2024) · [Data For India's illustrated account](https://www.dataforindia.com/time-use/)
 
+The individual diaries show what those averages hide. In 2024 the median reported sleep time was nine hours for both sexes. The median for unpaid domestic work was four hours for women and girls and zero for men and boys. [See the distributions and comparisons within couples](india_2024.md).
+
 ## How does India compare?
 
 The gap in sleep was about ten minutes or less in every survey below. It ran in both directions. In Bangladesh, women averaged about ten minutes less sleep than men. In the UK and US, they averaged eight and nine minutes more.

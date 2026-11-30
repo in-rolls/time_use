@@ -1,0 +1,54 @@
+code,label
+311,Preparing meals/snacks
+312,Serving meals/snacks
+313,Cleaning up after food preparation/meals/snacks
+314,"Storing, arranging, preserving food stocks"
+319,Other activities related to food and meals management and preparation
+321,Indoor cleaning
+322,Outdoor cleaning
+323,Recycling and disposal of garbage
+324,"Upkeep of indoor/outdoor plants, hedges, garden, grounds, landscape, etc."
+325,"Tending furnace, boiler, fireplace for heating and water supply"
+329,Other activities related to cleaning and upkeep of dwelling and surroundings
+331,"Do-it-yourself improvement, maintenance and repair of own dwelling"
+332,"Installation, servicing and repair of personal and household goods including ICT equipment"
+333,Vehicle maintenance and repairs
+339,"Other activities related to do-it-yourself decoration, maintenance and repair"
+341,Hand/machine-washing
+342,Drying textiles and clothing
+343,Ironing/pressing/folding
+344,Mending/repairing and care of clothes and shoes; cleaning and polishing shoes
+349,Other activities related to care of textiles and footwear
+351,Paying household bills
+352,"Budgeting, planning, organizing duties and activities in the household"
+359,Other activities related to household management
+361,Daily pet care
+362,"Using veterinary care or other pet care services (grooming, stabling, holiday or day care)"
+369,Other activities related to pet care
+371,Shopping for/purchasing of goods and related activities
+372,Shopping for/availing of services and related activity
+380,"Travelling, moving, transporting or accompanying goods or persons related to unpaid domestic services for household members"
+390,Other unpaid domestic services for household members
+711,"Talking, conversing, chatting"
+712,Socializing/getting together/gathering activities
+713,Reading and writing mail (including email)
+719,Other activities related to socializing and communication
+721,Participating in community celebrations of cultural/historic events
+722,"Participating in community rites/events (non-religious) of weddings, funerals, births and similar rites-ofpassage"
+723,"Participating in community social functions (music, dance, etc.)"
+729,Other activities related to community participation
+730,Involvement in civic and related responsibilities
+741,"Private prayer, meditation and other spiritual activities"
+742,Participating in collective religious practice
+749,Other activities related to religious practice
+750,"Travelling time related to socializing and communication, community participation and religious practice"
+790,"Culture, leisure, mass-media and sports practices"
+911,Night sleep/essential sleep
+912,Incidental sleep/naps
+913,Sleeplessness
+919,Other sleep and related activities
+921,Eating meals/snack
+922,Drinking other than with meal or snack
+931,Personal hygiene and care
+932,Health/medical care to oneself
+939,Other activities related to personal hygiene and care
