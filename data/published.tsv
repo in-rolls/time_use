@@ -1,0 +1,46 @@
+source	table	activity	source_label	denominator	unit	female	male
+in98	5.13	Sleep	Sleep	population	h/week	61.30	62.14
+in98	5.13	Hygiene or grooming	Personal hygiene	population	h/week	6.91	7.62
+in98	5.13	Eating	Eating and drinking	population	h/week	9.20	9.67
+in98	5.13	Socializing	Talking and gossiping	population	h/week	7.02	7.62
+in98	5.13	Television	Watching TV	population	h/week	5.41	5.37
+in98	5.12	Cooking	Cooking	population	h/week	14.93	0.52
+in19	Statement 41	Sleep	Sleep and related activities	population	min/day	556	548
+in19	Statement 41	Hygiene or grooming	Personal hygiene and care	population	min/day	68	74
+in19	Statement 41	Eating	Eating and drinking	population	min/day	95	102
+in19	National per-person summary	Socializing incl. community and religion	Socializing and communication, community participation and religious practice	population	min/day	127	134
+in19	National per-person summary	Leisure	Culture, leisure, mass media and sports	population	min/day	141	146
+in19	National per-person summary	Domestic work	Unpaid domestic services for household members	population	min/day	243	25
+in24	Statement 40	Sleep	Sleep and related activities	population	min/day	550	542
+in24	Statement 40	Hygiene or grooming	Personal hygiene and care	population	min/day	65	69
+in24	Statement 40	Eating	Eating and drinking	population	min/day	87	94
+in24	Highlights p. ii	Socializing incl. community and religion	Socializing and communication, community participation and religious practice	population	min/day	126	124
+in24	Highlights p. ii	Leisure	Culture, leisure, mass media and sports	population	min/day	148	169
+in24	Highlights p. ii	Domestic work	Unpaid domestic services for household members	population	min/day	236	24
+bd21	Annex 03	Sleep	Sleep and related activities	population	min/day	507.50	517.80
+bd21	Annex 03	Hygiene or grooming	Personal hygiene and care	population	min/day	68.80	74.30
+bd21	Annex 03	Eating	Eating and drinking	population	min/day	75.30	79.00
+bd21	Annex 03	Socializing	Socializing and communication	population	min/day	48.60	67.00
+bd21	Annex 03	Religious practice	Religious practices	population	min/day	72.50	47.60
+bd21	3.1	Socializing incl. community and religion	Socializing and communication, community participation and religious practices	population	h/day	2.1	2.2
+bd21	3.1	Leisure	Culture, leisure, mass-media, and sports practices	population	h/day	2.7	2.6
+bd21	3.1	Domestic work	Unpaid domestic services for household and family members	population	h/day	4.6	0.6
+pk07	4.21	Sleep	Sleep	participants	min/day	531	522
+pk07	4.21	Hygiene or grooming	Personal hygiene	participants	min/day	69	68
+pk07	4.21	Eating	Eating	participants	min/day	77	78
+pk07	4.22	Socializing	Socializing	participants	min/day	133	125
+pk07	4.5	Social and cultural activities	Social and cultural activities	population	min/day	142	193
+us24	A-1	Sleep	Sleeping	population	h/day	9.11	8.96
+us24	A-1	Hygiene or grooming	Grooming	population	h/day	0.82	0.56
+us24	A-1	Eating	Eating and drinking	population	h/day	1.21	1.26
+us24	A-1	Socializing	Socializing and communicating	population	h/day	0.61	0.56
+us24	A-1	Leisure	Leisure and sports	population	h/day	4.67	5.48
+us24	A-1	Television	Watching television	population	h/day	2.39	2.82
+us24	A-1	Household activities	Household activities	population	h/day	2.34	1.67
+uk14	AC01	Sleep	Sleep	population	h:mm/day	8:19	8:11
+uk14	AC03	Hygiene or grooming	Other and/or unspecified personal care	population	h:mm/day	1:01	0:48
+uk14	AC02	Eating	Eating	population	h:mm/day	1:22	1:24
+uk14	AC51A	Visiting	Visiting and feasts	population	h:mm/day	0:26	0:18
+uk14	AC51B	Other social life	Other social life	population	h:mm/day	0:26	0:23
+uk14	AC4-8	Leisure	Leisure, social and associative life	population	h:mm/day	4:43	5:16
+uk14	AC3	Household and family care	Household and family care	population	h:mm/day	3:52	2:11
