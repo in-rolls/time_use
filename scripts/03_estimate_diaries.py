@@ -68,7 +68,7 @@ def analyze(db):
                 ), long AS (UNPIVOT selected ON {ACTIVITIES}
                             INTO NAME activity VALUE minutes)
                 SELECT gender, activity, minutes, sum(weight), count(*)
-                FROM long GROUP BY ALL ORDER BY gender, activity, minutes"""
+                FROM long GROUP BY ALL ORDER BY gender, activity, minutes""",
         ).fetchall()
         for (gender, activity), items in groupby(rows, key=lambda r: r[:2]):
             items = list(items)
@@ -105,7 +105,7 @@ def analyze(db):
                   100*weighted_avg((gap=0)::INT,w),
                   100*weighted_avg((gap>=60)::INT,w),
                   100*weighted_avg((gap<=-60)::INT,w)
-           FROM pairs"""
+           FROM pairs""",
     ).fetchone()
     coverage = db.execute(
         "SELECT gender, count(*) FROM days GROUP BY gender ORDER BY gender"
