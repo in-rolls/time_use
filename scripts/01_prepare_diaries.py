@@ -44,7 +44,7 @@ def check_data(db):
                   count(*) FILTER (WHERE abs(all_minutes - 1440) > 0.00001
                                    OR all_minutes IS NULL
                                    OR weight IS NULL OR weight <= 0)
-           FROM days"""
+           FROM days""",
     ).fetchone()
     if raw != 10211478 or counts != (450457, 450457, 0):
         raise ValueError(f"Unexpected input or incomplete diaries: {raw}, {counts}")
