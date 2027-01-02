@@ -32,4 +32,4 @@ check: prepare
 	flake8 scripts tests
 
 ci-docker:
-	docker run --rm -v "$(CURDIR):/src:ro" python:3.13-slim sh -ec 'apt-get update -qq && apt-get install -qy --no-install-recommends make && cp -R /src /work && cd /work && pip install -q uv black isort flake8 && make check'
+	docker run --rm -v "$(CURDIR):/src:ro" python:3.14-slim sh -ec 'apt-get update -qq && apt-get install -qy --no-install-recommends make && cp -R /src /work && cd /work && pip install -q uv black isort flake8 && make check'

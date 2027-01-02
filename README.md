@@ -68,7 +68,7 @@ Location changes the picture. In the 2019 diaries, married women aged 18–64 av
 
 ## Reproduce the results
 
-With Python 3.10 or newer, uv, and XeLaTeX with latexmk, run `make paper`. The first run downloads a 49 MiB conversion of the 2024 person file and checks its SHA-256. Later runs use the local copy. `make published` rebuilds the historical and international comparisons with Python alone. `make check` compares the saved estimates with a fresh calculation and runs the tests and linters (Black, isort and Flake8).
+With Python 3.14 or newer, uv, and XeLaTeX with latexmk, run `make paper`. The first run downloads a 49 MiB conversion of the 2024 person file and checks its SHA-256. Later runs use the local copy. `make published` rebuilds the historical and international comparisons with Python alone. `make check` compares the saved estimates with a fresh calculation and runs the tests and linters (Black, isort and Flake8).
 
 | To inspect | Start here |
 |---|---|

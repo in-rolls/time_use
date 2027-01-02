@@ -1,5 +1,5 @@
 # /// script
-# requires-python = ">=3.10"
+# requires-python = ">=3.14"
 # dependencies = ["matplotlib==3.10.8"]
 # ///
 """Draw the survey-weighted distributions from the minute-level histograms."""
