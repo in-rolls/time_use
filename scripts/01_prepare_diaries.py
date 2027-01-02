@@ -1,5 +1,5 @@
 # /// script
-# requires-python = ">=3.10"
+# requires-python = ">=3.14"
 # dependencies = ["duckdb==2.0.1"]
 # ///
 """Reconstruct complete person-days and check the national published means."""
